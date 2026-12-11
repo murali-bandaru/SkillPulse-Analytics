@@ -1,0 +1,11 @@
+group_type,group,stated_salaries,lower_quartile_lpa,median_lpa,upper_quartile_lpa,as_of,window_days,attribution
+experience,9+ years,154,23.6,32.0,45.8,2026-12-01,90,"Jobspiq (https://jobspiq.in/data), CC BY 4.0"
+experience,5–8 years,568,13.5,20.0,30.0,2026-12-01,90,"Jobspiq (https://jobspiq.in/data), CC BY 4.0"
+skill,Google Cloud (GCP),323,9.0,18.5,28.5,2026-12-01,90,"Jobspiq (https://jobspiq.in/data), CC BY 4.0"
+skill,CI/CD,596,9.0,18.0,30.0,2026-12-01,90,"Jobspiq (https://jobspiq.in/data), CC BY 4.0"
+skill,Microsoft Azure,443,8.0,17.5,27.5,2026-12-01,90,"Jobspiq (https://jobspiq.in/data), CC BY 4.0"
+skill,AWS,643,6.8,17.0,29.0,2026-12-01,90,"Jobspiq (https://jobspiq.in/data), CC BY 4.0"
+skill,LLMs (Large Language Models),392,6.0,17.0,30.6,2026-12-01,90,"Jobspiq (https://jobspiq.in/data), CC BY 4.0"
+skill,Docker,420,7.0,15.0,25.0,2026-12-01,90,"Jobspiq (https://jobspiq.in/data), CC BY 4.0"
+role_family,Data Engineering & Analytics,127,5.0,14.0,25.0,2026-12-01,90,"Jobspiq (https://jobspiq.in/data), CC BY 4.0"
+role_family,"DevOps, SRE & Cloud",165,4.5,13.5,26.0,2026-12-01,90,"Jobspiq (https://jobspiq.in/data), CC BY 4.0"

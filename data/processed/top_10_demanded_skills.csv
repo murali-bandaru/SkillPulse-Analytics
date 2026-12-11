@@ -1,0 +1,11 @@
+rank,skill,active_jobs,share_of_tech_jobs_pct,page_url,as_of,window_days,attribution,priority,technology_domain
+1,Python,23931,31.3,https://jobspiq.in/skills/python,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",High,Programming Languages
+2,SQL,18413,24.1,https://jobspiq.in/skills/sql,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",High,Databases & Search
+3,AWS,16514,21.6,https://jobspiq.in/skills/aws,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",High,Cloud Platforms
+4,CI/CD,15959,20.9,https://jobspiq.in/skills/ci-cd,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",High,DevOps & Infrastructure
+5,Microsoft Azure,14895,19.5,https://jobspiq.in/skills/azure,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",High,Cloud Platforms
+6,REST APIs,11862,15.5,https://jobspiq.in/skills/rest-api,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Backend Development & APIs
+7,Java,11343,14.8,https://jobspiq.in/skills/java,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Programming Languages
+8,DevOps,9804,12.8,https://jobspiq.in/skills/devops,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,DevOps & Infrastructure
+9,JavaScript,8771,11.5,https://jobspiq.in/skills/javascript,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Programming Languages
+10,Docker,8619,11.3,https://jobspiq.in/skills/docker,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,DevOps & Infrastructure

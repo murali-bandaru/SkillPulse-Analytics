@@ -1,0 +1,6 @@
+rank,skill,active_jobs,share_of_tech_jobs_pct,page_url,as_of,window_days,attribution,priority,technology_domain
+13,Machine Learning,8186,10.7,https://jobspiq.in/skills/machine-learning,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,AI & Machine Learning
+14,LLMs (Large Language Models),7566,9.9,https://jobspiq.in/skills/llm,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,AI & Machine Learning
+18,Generative AI,6689,8.7,https://jobspiq.in/skills/generative-ai,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,AI & Machine Learning
+23,RAG (Retrieval-Augmented Generation),4381,5.7,https://jobspiq.in/skills/rag,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,AI & Machine Learning
+42,LangChain,2042,2.7,https://jobspiq.in/skills/langchain,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,AI & Machine Learning
