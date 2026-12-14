@@ -1,68 +1,46 @@
-# Data Quality Assessment Report
+# Data Quality Report
 
-## 1. Introduction
+## Scope
 
-This report documents the data quality assessment performed on the datasets used in the SkillPulse project.
+This report records validation results previously assessed for the processed CSV exports. It is not a fresh validation run against the current repository files; rerun checks before a new release.
 
-The assessment ensures that the datasets are suitable for further analysis and visualization.
+## Processed dataset checks
+-----------------------------------------------------------------------------------------------
+| File                                | Rows | Columns | Missing-value cells | Duplicate rows |
+|-------------------------------------|-----:|--------:|--------------------:|---------------:|
+| `skills_with_domains.csv`           | 76   | 10      | 0                   | 0              |
+| `salary_cleaned.csv`                | 27   | 9       | 0                   | 0              |
+| `domain_demand_analysis.csv`        | 10   | 5       | 0                   | 0              |
+| `student_skill_recommendations.csv` | 5    | 10      | 0                   | 0              |
+------------------------------------------------------------------------------------------------
+The row counts sum to 118 across four separate files. This is not a count of distinct entities across the project.
 
-## 2. Datasets Evaluated
+## Missing values and duplicates
 
-Two datasets were evaluated:
+The recorded checks found zero missing-value cells and zero exact duplicate rows in each assessed processed file. This does not prove that the source data is error-free or that records across different files represent unique real-world job postings.
 
-**Dataset 1: Technology Skills Demand**
-- File: `skills-demand-india.csv`
-- Contains technology skills and their reported job demand.
-- Includes active job counts and demand percentages.
+## Aggregation reconciliation
+----------------------------------------------------------
+| Check                                        | Value   |
+|----------------------------------------------|--------:|
+| Sum of `active_jobs` across 76 skills        | 326,559 |
+| Sum of `total_active_jobs` across 10 domains | 326,559 |
+| Difference                                   | 0       |
+----------------------------------------------------------
+The domain aggregation reconciled arithmetically with the skill-level data. These are summed skill-level counts or mentions, not unique job-posting totals; a posting can mention multiple skills.
 
-**Dataset 2: Technology Salary Information**
-- File: `tech-salaries-stated-india.csv`
-- Contains salary information for different categories.
-- Includes salary quartiles and reported salary counts.
+## Priority classification validation
 
-## 3. Data Quality Checks
+The intended demand-share thresholds are:
+--------------------------------
+| Priority | Rule              |
+|----------|-------------------|
+| High     | `>= 20%`          |
+| Medium   | `>= 5%` & `< 20%` |
+| Low      | `< 5%`            |
+--------------------------------
+An earlier export contained labels that did not consistently follow these rules. The classification logic was corrected. Do not reuse the old category counts. Regenerate the corrected skill export and refresh dependent domain/recommendation outputs before publishing a priority distribution.
 
-### 3.1 Missing Values
+## Assessment
 
-Both datasets were checked for missing values.
-
-**Result:** No missing values were identified in the datasets during the assessment.
-
-### 3.2 Duplicate Records
-
-Duplicate records were checked to identify repeated rows.
-
-**Result:** No duplicate records were identified.
-
-### 3.3 Data Types
-
-The data types of all columns were inspected to ensure that numerical, categorical, and date-related fields were represented appropriately.
-
-### 3.4 Statistical Summary
-
-Descriptive statistics were generated to understand the numerical columns, including job counts, demand percentages, and salary quartiles.
-
-## 4. Data Preprocessing
-
-The following activities were performed:
-
-- Created working copies of the original datasets.
-- Prepared cleaned datasets.
-- Saved processed datasets separately.
-- Reloaded the processed datasets for verification.
-
-## 5. Processed Dataset Files
-
-- `skills_cleaned.csv`
-- `salary_cleaned.csv`
-
-## 6. Conclusion
-
-The initial data quality assessment did not identify missing values or duplicate records.
-
-The datasets were prepared for exploratory data analysis, salary analysis, skill prioritization, and technology domain analysis.
-
----
-
-**Project:** SkillPulse  
-**Report Type:** Data Quality Assessment
+The recorded processed-file checks showed no missing-value cells or exact duplicate rows and the domain totals matched the skill-level totals. For a final release, rerun validation against the exact files being committed and record the validation date. Verify source metadata and attribution requirements before redistributing source datasets.

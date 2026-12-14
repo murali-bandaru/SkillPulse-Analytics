@@ -3,7 +3,7 @@ rank,skill,active_jobs,share_of_tech_jobs_pct,page_url,as_of,window_days,attribu
 2,SQL,18413,24.1,https://jobspiq.in/skills/sql,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",High,Databases & Search
 3,AWS,16514,21.6,https://jobspiq.in/skills/aws,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",High,Cloud Platforms
 4,CI/CD,15959,20.9,https://jobspiq.in/skills/ci-cd,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",High,DevOps & Infrastructure
-5,Microsoft Azure,14895,19.5,https://jobspiq.in/skills/azure,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",High,Cloud Platforms
+5,Microsoft Azure,14895,19.5,https://jobspiq.in/skills/azure,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Cloud Platforms
 6,REST APIs,11862,15.5,https://jobspiq.in/skills/rest-api,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Backend Development & APIs
 7,Java,11343,14.8,https://jobspiq.in/skills/java,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Programming Languages
 8,DevOps,9804,12.8,https://jobspiq.in/skills/devops,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,DevOps & Infrastructure
@@ -12,22 +12,22 @@ rank,skill,active_jobs,share_of_tech_jobs_pct,page_url,as_of,window_days,attribu
 11,Kubernetes,8485,11.1,https://jobspiq.in/skills/kubernetes,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,DevOps & Infrastructure
 12,Google Cloud (GCP),8419,11.0,https://jobspiq.in/skills/gcp,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Cloud Platforms
 13,Machine Learning,8186,10.7,https://jobspiq.in/skills/machine-learning,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,AI & Machine Learning
-14,LLMs (Large Language Models),7566,9.9,https://jobspiq.in/skills/llm,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,AI & Machine Learning
-15,Microservices,7357,9.6,https://jobspiq.in/skills/microservices,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Backend Development & APIs
-16,Linux,7263,9.5,https://jobspiq.in/skills/linux,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,DevOps & Infrastructure
-17,React,7005,9.2,https://jobspiq.in/skills/react,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Frontend Development
-18,Generative AI,6689,8.7,https://jobspiq.in/skills/generative-ai,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,AI & Machine Learning
-19,TypeScript,5448,7.1,https://jobspiq.in/skills/typescript,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Programming Languages
-20,PostgreSQL,4872,6.4,https://jobspiq.in/skills/postgresql,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Databases & Search
-21,Oracle,4831,6.3,https://jobspiq.in/skills/oracle,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Databases & Search
-22,Terraform,4680,6.1,https://jobspiq.in/skills/terraform,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,DevOps & Infrastructure
-23,RAG (Retrieval-Augmented Generation),4381,5.7,https://jobspiq.in/skills/rag,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,AI & Machine Learning
-24,.NET,4095,5.4,https://jobspiq.in/skills/dotnet,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Backend Development & APIs
-25,Jenkins,3993,5.2,https://jobspiq.in/skills/jenkins,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,DevOps & Infrastructure
-26,Spring Boot,3896,5.1,https://jobspiq.in/skills/spring-boot,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Backend Development & APIs
-27,C#,3873,5.1,https://jobspiq.in/skills/csharp,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Programming Languages
-28,Data Science,3826,5.0,https://jobspiq.in/skills/data-science,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Data Engineering & Analytics
-29,Node.js,3822,5.0,https://jobspiq.in/skills/nodejs,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Backend Development & APIs
+14,LLMs (Large Language Models),7566,9.9,https://jobspiq.in/skills/llm,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,AI & Machine Learning
+15,Microservices,7357,9.6,https://jobspiq.in/skills/microservices,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Backend Development & APIs
+16,Linux,7263,9.5,https://jobspiq.in/skills/linux,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,DevOps & Infrastructure
+17,React,7005,9.2,https://jobspiq.in/skills/react,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Frontend Development
+18,Generative AI,6689,8.7,https://jobspiq.in/skills/generative-ai,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,AI & Machine Learning
+19,TypeScript,5448,7.1,https://jobspiq.in/skills/typescript,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Programming Languages
+20,PostgreSQL,4872,6.4,https://jobspiq.in/skills/postgresql,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Databases & Search
+21,Oracle,4831,6.3,https://jobspiq.in/skills/oracle,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Databases & Search
+22,Terraform,4680,6.1,https://jobspiq.in/skills/terraform,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,DevOps & Infrastructure
+23,RAG (Retrieval-Augmented Generation),4381,5.7,https://jobspiq.in/skills/rag,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,AI & Machine Learning
+24,.NET,4095,5.4,https://jobspiq.in/skills/dotnet,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Backend Development & APIs
+25,Jenkins,3993,5.2,https://jobspiq.in/skills/jenkins,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,DevOps & Infrastructure
+26,Spring Boot,3896,5.1,https://jobspiq.in/skills/spring-boot,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Backend Development & APIs
+27,C#,3873,5.1,https://jobspiq.in/skills/csharp,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Programming Languages
+28,Data Science,3826,5.0,https://jobspiq.in/skills/data-science,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Data Engineering & Analytics
+29,Node.js,3822,5.0,https://jobspiq.in/skills/nodejs,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Medium,Backend Development & APIs
 30,Angular,3747,4.9,https://jobspiq.in/skills/angular,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Frontend Development
 31,Apache Kafka,3543,4.6,https://jobspiq.in/skills/kafka,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Data Engineering & Analytics
 32,Power BI,3516,4.6,https://jobspiq.in/skills/power-bi,2026-12-01,30,"Jobspiq (https://jobspiq.in/data), CC BY 4.0",Low ,Data Engineering & Analytics
