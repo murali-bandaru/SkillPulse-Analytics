@@ -19,3 +19,8 @@ __pycache__/
 # Operating System
 .DS_Store
 Thumbs.db
+
+venv/
+venv_old/
+__pycache__/
+*.pyc
