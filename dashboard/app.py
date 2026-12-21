@@ -1,150 +1,776 @@
-# Phase 10: Interactive Dashboard Development
-
-## 10.1 Installing and Verifying Streamlit
-## 10.2 Creating the Dashboard Application
-## 10.3 Loading Processed Datasets
-## 10.4 Designing Dashboard Overview
-## 10.5 Displaying Key Performance Indicators
-## 10.6 Technology Skill Demand Visualization
-## 10.7 Technology Domain Visualization
-## 10.8 Salary Analysis Visualization
-## 10.9 Interactive Student Skill Gap Analysis
-## 10.10 Running the Dashboard
-
-
 import streamlit as st
 import pandas as pd
-from pathlib import Path
 import plotly.express as px
+from pathlib import Path
 
-# Project directory
-BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load processed datasets
-skills_df = pd.read_csv(BASE_DIR / "data"/"processed"/"skills_with_domains.csv")
-salary_df = pd.read_csv(BASE_DIR /"data"/"processed"/"salary_cleaned.csv")
-domain_demand = pd.read_csv(BASE_DIR /"data"/"processed"/"domain_demand_analysis.csv")
+# ============================================================
+# 1. PAGE CONFIGURATION
+# ============================================================
 
-# Dashboard configuration
 st.set_page_config(
-    page_title="SkillPulse",
+    page_title="SkillPulse | Tech Market Intelligence",
     page_icon="📊",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-#==================================================================================================================
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data" / "processed"
 
-st.title("📊 SkillPulse")
-st.subheader("India Tech Job Market Intelligence & Skill Gap Analysis")
-st.markdown("""Explore technology skill demand,salary trends,technology domains and skill recommendations based on your existing skills.""")
+
+# ============================================================
+# 2. PROFESSIONAL UI STYLING
+# ============================================================
+
+st.markdown("""
+<style>
+
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }
+
+    .main-title {
+        font-size: 2.5rem;
+        font-weight: 750;
+        letter-spacing: -1px;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        color: #8A94A6;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-description {
+        color: #8A94A6;
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+    }
+
+    div[data-testid="stMetric"] {
+        background: rgba(128, 128, 128, 0.07);
+        border: 1px solid rgba(128, 128, 128, 0.18);
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    div[data-testid="stMetricLabel"] {
+        font-size: 0.9rem;
+    }
+
+    .insight-box {
+        padding: 16px;
+        border-radius: 10px;
+        background: rgba(128, 128, 128, 0.07);
+        border: 1px solid rgba(128, 128, 128, 0.18);
+        margin-bottom: 12px;
+    }
+
+    .footer {
+        text-align: center;
+        color: #8A94A6;
+        padding-top: 30px;
+        font-size: 0.85rem;
+    }
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# ============================================================
+# 3. DATA LOADING AND CACHING
+# ============================================================
+
+@st.cache_data
+def load_data():
+
+    skills = pd.read_csv(
+        DATA_DIR / "skills_with_domains.csv"
+    )
+
+    salary = pd.read_csv(
+        DATA_DIR / "salary_cleaned.csv"
+    )
+
+    domains = pd.read_csv(
+        DATA_DIR / "domain_demand_analysis.csv"
+    )
+
+    return skills, salary, domains
+
+
+try:
+    skills_df, salary_df, domain_demand = load_data()
+
+except Exception as error:
+    st.error(f"Unable to load project datasets: {error}")
+    st.stop()
+
+
+# Validate required columns
+
+required_columns = {
+    "skills": [
+        "skill",
+        "active_jobs",
+        "share_of_tech_jobs_pct",
+        "technology_domain",
+        "priority"
+    ],
+    "salary": [
+        "group",
+        "stated_salaries",
+        "lower_quartile_lpa",
+        "median_lpa",
+        "upper_quartile_lpa"
+    ],
+    "domains": [
+        "technology_domain",
+        "average_active_jobs"
+    ]
+}
+
+for column in required_columns["skills"]:
+    if column not in skills_df.columns:
+        st.error(f"Missing column in skills dataset: {column}")
+        st.stop()
+
+for column in required_columns["salary"]:
+    if column not in salary_df.columns:
+        st.error(f"Missing column in salary dataset: {column}")
+        st.stop()
+
+for column in required_columns["domains"]:
+    if column not in domain_demand.columns:
+        st.error(f"Missing column in domain dataset: {column}")
+        st.stop()
+
+
+# ============================================================
+# 4. DATA PREPARATION
+# ============================================================
+
+skills_df["active_jobs"] = pd.to_numeric(
+    skills_df["active_jobs"], errors="coerce"
+)
+
+skills_df["share_of_tech_jobs_pct"] = pd.to_numeric(
+    skills_df["share_of_tech_jobs_pct"], errors="coerce"
+)
+
+salary_df["median_lpa"] = pd.to_numeric(
+    salary_df["median_lpa"], errors="coerce"
+)
+
+salary_df["lower_quartile_lpa"] = pd.to_numeric(
+    salary_df["lower_quartile_lpa"], errors="coerce"
+)
+
+salary_df["upper_quartile_lpa"] = pd.to_numeric(
+    salary_df["upper_quartile_lpa"], errors="coerce"
+)
+
+domain_demand["average_active_jobs"] = pd.to_numeric(
+    domain_demand["average_active_jobs"], errors="coerce"
+)
+
+skills_df = skills_df.dropna(
+    subset=["skill", "active_jobs", "technology_domain"]
+)
+
+salary_df = salary_df.dropna(
+    subset=["group", "median_lpa"]
+)
+
+domain_demand = domain_demand.dropna(
+    subset=["technology_domain", "average_active_jobs"]
+)
+
+skills_df["skill"] = skills_df["skill"].astype(str)
+skills_df["technology_domain"] = (
+    skills_df["technology_domain"].astype(str)
+)
+
+
+# ============================================================
+# 5. HEADER
+# ============================================================
+
+st.markdown(
+    '<div class="main-title">📊 SkillPulse</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<div class="subtitle">'
+    'India Tech Job Market Intelligence & Skill Gap Analysis'
+    '</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown("""
+Explore technology skill demand, salary distributions,
+technology domains and demand-informed skill recommendations.
+""")
+
 st.divider()
 
-col1,col2,col3,col4 = st.columns(4)
+
+# ============================================================
+# 6. EXECUTIVE OVERVIEW
+# ============================================================
+
+total_skills = skills_df["skill"].nunique()
+
+total_domains = skills_df["technology_domain"].nunique()
+
+salary_categories = salary_df["group"].nunique()
+
+top_skill = (
+    skills_df.sort_values(
+        "active_jobs", ascending=False
+    ).iloc[0]["skill"]
+)
+
+top_skill_jobs = (
+    skills_df.sort_values(
+        "active_jobs", ascending=False
+    ).iloc[0]["active_jobs"]
+)
+
+col1, col2, col3, col4 = st.columns(4)
 
 with col1:
-    st.metric("Total Skills",len(skills_df))
+    st.metric("Technology Skills", f"{total_skills}")
 
 with col2:
-    st.metric("Technology Domains",skills_df["technology_domain"].nunique())
+    st.metric("Technology Domains", f"{total_domains}")
 
 with col3:
-    st.metric("Salary Categories",len(salary_df))
+    st.metric("Salary Categories", f"{salary_categories}")
 
 with col4:
-    top_skill = skills_df.sort_values(by="active_jobs",ascending=False).iloc[0]["skill"]
-    st.metric("Top Demanded Skill",top_skill)
+    st.metric("Top Demanded Skill", top_skill)
 
-st.header("1. Technology Skill Demand")
-top_skills = skills_df.sort_values(by="active_jobs",ascending=False).head(10)
-st.bar_chart(top_skills.set_index("skill")["active_jobs"])
 
-st.dataframe(top_skills[["skill","active_jobs","share_of_tech_jobs_pct"]],use_container_width=True)
-st.header("2. Technology Domain Analysis")
-st.bar_chart(domain_demand.set_index("technology_domain")["average_active_jobs"])
-st.dataframe(domain_demand,use_container_width=True)
+st.markdown("### Market Snapshot")
 
-st.header("3. Salary Analysis")
-top_salary = salary_df.sort_values(by="median_lpa",ascending=False).head(10)
-st.bar_chart(top_salary.set_index("group")["median_lpa"])
-
-st.dataframe(top_salary[["group","stated_salaries","lower_quartile_lpa","median_lpa","upper_quartile_lpa"]],use_container_width=True)
-
-#===============================================================================================================
-
-st.subheader("Technology Domain Distribution")
-domain_counts = skills_df["technology_domain"].value_counts()
-
-st.plotly_chart(__import__("plotly.express").express.pie(names=domain_counts.index,values=domain_counts.values,title="Skill Distribution Across Technology Domains",hole=0),use_container_width=True)
-
-st.subheader("Skill Priority Distribution")
-priority_counts = skills_df["priority"].value_counts()
-
-import plotly.express as px
-
-fig = px.pie(
-    names=priority_counts.index,
-    values=priority_counts.values,
-    hole=0.5,
-    title="Distribution of Skill Priority Levels"
+st.markdown(
+    '<div class="section-description">'
+    'A high-level overview of the technology job market.'
+    '</div>',
+    unsafe_allow_html=True
 )
 
-st.plotly_chart(fig,use_container_width=True)
-st.subheader("Skill Demand Relationship")
+overview_col1, overview_col2 = st.columns(2)
 
-fig = px.scatter(
-    skills_df,
-    x="active_jobs",
-    y="share_of_tech_jobs_pct",
-    hover_name="skill",
-    color="technology_domain",
-    title="Active Jobs vs Skill Demand Share",
-    labels={
-        "active_jobs": "Active Jobs",
-        "share_of_tech_jobs_pct": "Demand Share (%)"
-    }
+with overview_col1:
+
+    st.markdown("#### Most demanded technologies")
+
+    top_five = (
+        skills_df.sort_values(
+            "active_jobs", ascending=False
+        ).head(5)
+    )
+
+    for _, row in top_five.iterrows():
+
+        st.markdown(
+            f"""
+            <div class="insight-box">
+                <strong>{row['skill']}</strong>
+                <br>
+                {row['active_jobs']:,.0f} active job mentions
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+
+with overview_col2:
+
+    st.markdown("#### Salary overview")
+
+    median_salary = salary_df["median_lpa"].median()
+
+    highest_salary = salary_df.loc[
+        salary_df["median_lpa"].idxmax()
+    ]
+
+    st.metric(
+        "Median of category-level median salaries",
+        f"₹{median_salary:.2f} LPA"
+    )
+
+    st.metric(
+        "Highest category median salary",
+        f"₹{highest_salary['median_lpa']:.2f} LPA",
+        help=f"Category: {highest_salary['group']}"
+    )
+
+    st.caption(
+        "These are descriptive category-level statistics, "
+        "not individual salary predictions."
+    )
+
+
+st.divider()
+
+
+# ============================================================
+# 7. DASHBOARD NAVIGATION
+# ============================================================
+
+overview_tab, demand_tab, salary_tab, domain_tab, advisor_tab = st.tabs(
+    [
+        "🏠 Overview",
+        "📈 Skill Demand",
+        "💰 Salary Intelligence",
+        "🌐 Technology Landscape",
+        "🎯 Student Skill Advisor"
+    ]
 )
 
-st.plotly_chart(fig,use_container_width=True)
-st.subheader("Technology Domain Demand Distribution")
 
-fig = px.box(
-    skills_df,
-    x="technology_domain",
-    y="active_jobs",
-    color="technology_domain",
-    title="Job Demand Distribution Across Domains"
-)
+# ============================================================
+# 8. SKILL DEMAND INTELLIGENCE
+# ============================================================
 
-fig.update_layout(
-    xaxis_title="Technology Domain",
-    yaxis_title="Active Jobs",
-    showlegend=False
-)
+with demand_tab:
 
-st.plotly_chart(fig, use_container_width=True)
+    st.header("Technology Skill Demand")
 
-#=============================================================================================
-st.header("4. Student Skill Gap Analysis")
-available_skills = sorted(skills_df["skill"].unique())
-student_skills = st.multiselect("Select the skills you already know:",available_skills)
+    st.markdown(
+        "Explore technology demand across the analyzed skill dataset."
+    )
 
-available_domains = sorted(skills_df["technology_domain"].unique())
-target_domain = st.selectbox("Select your preferred technology domain:",available_domains)
+    top_n = st.slider(
+        "Number of skills to display",
+        min_value=5,
+        max_value=min(30, len(skills_df)),
+        value=min(10, len(skills_df))
+    )
 
-if st.button("Generate Skill Recommendations"):
+    domain_filter = st.selectbox(
+        "Filter by technology domain",
+        ["All Domains"] + sorted(
+            skills_df["technology_domain"].unique().tolist()
+        )
+    )
 
-    domain_skills = skills_df[skills_df["technology_domain"] == target_domain].copy()
-    known_skills = {skill.strip().lower()
-        for skill in student_skills}
+    filtered_skills = skills_df.copy()
 
-    recommendations = domain_skills[~domain_skills["skill"].str.strip().str.lower().isin(known_skills)]
-    recommendations = recommendations.sort_values(by=["active_jobs","share_of_tech_jobs_pct"],ascending=False).head(5)
+    if domain_filter != "All Domains":
 
-    if recommendations.empty:
-        st.info("No additional skill recommendations found.")
+        filtered_skills = filtered_skills[
+            filtered_skills["technology_domain"] == domain_filter
+        ]
+
+    top_skills = (
+        filtered_skills.sort_values(
+            "active_jobs", ascending=False
+        ).head(top_n)
+    )
+
+    if top_skills.empty:
+
+        st.info("No skill records found for this selection.")
 
     else:
-        st.success("Your top 5 recommended skills:")
-        st.dataframe(recommendations[["skill","active_jobs","share_of_tech_jobs_pct"]],use_container_width=True)
-        st.bar_chart(recommendations.set_index("skill")["active_jobs"])
 
+        fig = px.bar(
+            top_skills.sort_values("active_jobs"),
+            x="active_jobs",
+            y="skill",
+            orientation="h",
+            color="share_of_tech_jobs_pct",
+            color_continuous_scale="Blues",
+            hover_data=["share_of_tech_jobs_pct"],
+            title="Most Demanded Technology Skills",
+            labels={
+                "active_jobs": "Active Job Mentions",
+                "skill": "Technology Skill",
+                "share_of_tech_jobs_pct": "Demand Share (%)"
+            }
+        )
+
+        fig.update_layout(
+            height=550,
+            template="plotly_white",
+            yaxis_title=None
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
+
+        st.subheader("Skill Demand Details")
+
+        st.dataframe(
+            top_skills[
+                [
+                    "skill",
+                    "technology_domain",
+                    "active_jobs",
+                    "share_of_tech_jobs_pct",
+                    "priority"
+                ]
+            ],
+            use_container_width=True,
+            hide_index=True
+        )
+
+    st.divider()
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        st.subheader("Skill Priority Distribution")
+
+        priority_counts = skills_df["priority"].value_counts()
+
+        fig = px.pie(
+            names=priority_counts.index,
+            values=priority_counts.values,
+            hole=0.55,
+            title="Priority Classification"
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
+
+    with col2:
+
+        st.subheader("Skill Demand Relationship")
+
+        fig = px.scatter(
+            skills_df,
+            x="active_jobs",
+            y="share_of_tech_jobs_pct",
+            color="technology_domain",
+            hover_name="skill",
+            title="Active Jobs vs Demand Share",
+            labels={
+                "active_jobs": "Active Job Mentions",
+                "share_of_tech_jobs_pct": "Demand Share (%)"
+            }
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
+
+
+# ============================================================
+# 9. SALARY INTELLIGENCE
+# ============================================================
+
+with salary_tab:
+
+    st.header("Salary Intelligence")
+
+    st.markdown(
+        "Compare salary distributions across technology categories."
+    )
+
+    top_salary = (
+        salary_df.sort_values(
+            "median_lpa", ascending=False
+        ).head(15)
+    )
+
+    fig = px.bar(
+        top_salary.sort_values("median_lpa"),
+        x="median_lpa",
+        y="group",
+        orientation="h",
+        color="median_lpa",
+        color_continuous_scale="Viridis",
+        title="Top 15 Categories by Median Salary",
+        labels={
+            "median_lpa": "Median Salary (LPA)",
+            "group": "Technology Category"
+        }
+    )
+
+    fig.update_layout(
+        height=600,
+        yaxis_title=None
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.subheader("Salary Quartile Comparison")
+
+    salary_comparison = salary_df[
+        [
+            "group",
+            "lower_quartile_lpa",
+            "median_lpa",
+            "upper_quartile_lpa"
+        ]
+    ].melt(
+        id_vars="group",
+        var_name="Salary Metric",
+        value_name="Salary (LPA)"
+    )
+
+    fig = px.bar(
+        salary_comparison,
+        x="group",
+        y="Salary (LPA)",
+        color="Salary Metric",
+        barmode="group",
+        title="Salary Quartile Distribution",
+        labels={"group": "Technology Category"}
+    )
+
+    fig.update_layout(
+        xaxis_tickangle=-45,
+        height=550
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.subheader("Salary Dataset")
+
+    st.dataframe(
+        salary_df[
+            [
+                "group",
+                "stated_salaries",
+                "lower_quartile_lpa",
+                "median_lpa",
+                "upper_quartile_lpa"
+            ]
+        ].sort_values(
+            "median_lpa", ascending=False
+        ),
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.caption(
+        "Salary quartiles represent category-level descriptive statistics. "
+        "They should not be interpreted as guaranteed compensation."
+    )
+
+
+# ============================================================
+# 10. TECHNOLOGY LANDSCAPE
+# ============================================================
+
+with domain_tab:
+
+    st.header("Technology Domain Analysis")
+
+    st.markdown(
+        "Understand how technology skills are distributed "
+        "across different domains."
+    )
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        domain_counts = (
+            skills_df["technology_domain"].value_counts()
+        )
+
+        fig = px.pie(
+            names=domain_counts.index,
+            values=domain_counts.values,
+            hole=0.5,
+            title="Skill Distribution Across Domains"
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
+
+    with col2:
+
+        domain_sorted = domain_demand.sort_values(
+            "average_active_jobs", ascending=True
+        )
+
+        fig = px.bar(
+            domain_sorted,
+            x="average_active_jobs",
+            y="technology_domain",
+            orientation="h",
+            color="average_active_jobs",
+            color_continuous_scale="Blues",
+            title="Average Active Jobs by Domain",
+            labels={
+                "average_active_jobs": "Average Active Jobs",
+                "technology_domain": "Technology Domain"
+            }
+        )
+
+        fig.update_layout(yaxis_title=None)
+
+        st.plotly_chart(fig, use_container_width=True)
+
+    st.subheader("Skill Demand Distribution Across Domains")
+
+    fig = px.box(
+        skills_df,
+        x="technology_domain",
+        y="active_jobs",
+        color="technology_domain",
+        hover_name="skill",
+        title="Distribution of Skill-Level Job Mentions"
+    )
+
+    fig.update_layout(
+        xaxis_tickangle=-45,
+        showlegend=False,
+        height=550
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.subheader("Domain Analysis Dataset")
+
+    st.dataframe(
+        domain_demand,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.caption(
+        "Domain totals and skill-level mentions may overlap. "
+        "They do not represent unique job postings."
+    )
+
+
+# ============================================================
+# 11. STUDENT SKILL ADVISOR
+# ============================================================
+
+with advisor_tab:
+
+    st.header("Student Skill Gap Advisor")
+
+    st.markdown("""
+    Identify additional skills worth exploring based on your
+    existing skills, selected career domain and observed market demand.
+    """)
+
+    available_skills = sorted(
+        skills_df["skill"].unique().tolist()
+    )
+
+    available_domains = sorted(
+        skills_df["technology_domain"].unique().tolist()
+    )
+
+    st.subheader("Build Your Skill Profile")
+
+    student_skills = st.multiselect(
+        "Select the technical skills you already know",
+        available_skills,
+        placeholder="Choose your existing skills..."
+    )
+
+    target_domain = st.selectbox(
+        "Choose your target technology domain",
+        available_domains
+    )
+
+    if st.button(
+        "Generate Skill Recommendations",
+        type="primary",
+        use_container_width=True
+    ):
+
+        domain_skills = skills_df[
+            skills_df["technology_domain"] == target_domain
+        ].copy()
+
+        known_skills = {
+            skill.strip().lower()
+            for skill in student_skills
+        }
+
+        recommendations = domain_skills[
+            ~domain_skills["skill"].str.strip().str.lower().isin(
+                known_skills
+            )
+        ]
+
+        recommendations = recommendations.sort_values(
+            by=["active_jobs", "share_of_tech_jobs_pct"],
+            ascending=False
+        ).head(5)
+
+        st.divider()
+
+        if recommendations.empty:
+
+            st.info(
+                "No additional skill recommendations were found."
+            )
+
+        else:
+
+            st.success(
+                f"Top recommendations for {target_domain}"
+            )
+
+            st.markdown(
+                "These recommendations are based on observed "
+                "skill demand, not individual proficiency assessment."
+            )
+
+            st.dataframe(
+                recommendations[
+                    [
+                        "skill",
+                        "active_jobs",
+                        "share_of_tech_jobs_pct",
+                        "priority"
+                    ]
+                ],
+                use_container_width=True,
+                hide_index=True
+            )
+
+            fig = px.bar(
+                recommendations.sort_values("active_jobs"),
+                x="active_jobs",
+                y="skill",
+                orientation="h",
+                color="share_of_tech_jobs_pct",
+                color_continuous_scale="Blues",
+                title="Recommended Skills by Market Demand",
+                labels={
+                    "active_jobs": "Active Job Mentions",
+                    "skill": "Recommended Skill",
+                    "share_of_tech_jobs_pct": "Demand Share (%)"
+                }
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
+            st.info(
+                "These are demand-informed suggestions. "
+                "Consider your interests, career goals and "
+                "existing proficiency before selecting skills to learn."
+            )
+
+
+# ============================================================
+# 12. FOOTER
+# ============================================================
+
+st.divider()
+
+st.markdown("""
+<div class="footer">
+    <strong>SkillPulse</strong><br>
+    India Tech Job Market Intelligence & Skill Gap Analysis<br>
+    Built using Python, Pandas, Plotly and Streamlit
+</div>
+""", unsafe_allow_html=True)
