@@ -146,6 +146,7 @@ The project uses different visualization techniques to communicate analytical fi
 - Heatmaps – Examining domain and skill-priority patterns.
 
 ---
+![skills demand] (visualizations/comparisons/technology_domain_distribution.png)
 
 ## 8. Project Structure
 
