@@ -147,6 +147,8 @@ The project uses different visualization techniques to communicate analytical fi
 
 ---
 
+
+
 ## 8. Project Structure
 
 ```text

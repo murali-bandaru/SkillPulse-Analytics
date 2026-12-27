@@ -319,18 +319,72 @@ with overview_col2:
 
 st.divider()
 
+st.divider()
+
+st.subheader("📌 Key Market Insights")
+
+# Highest demand skill
+highest_demand = skills_df.loc[
+    skills_df["active_jobs"].idxmax()
+]
+
+# Highest salary category
+highest_salary = salary_df.loc[
+    salary_df["median_lpa"].idxmax()
+]
+
+# Most represented technology domain
+largest_domain = skills_df[
+    "technology_domain"
+].value_counts().idxmax()
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.info(
+        f"""
+        **Highest Demand Skill**
+
+        {highest_demand['skill']}
+
+        {highest_demand['active_jobs']:,.0f} active job mentions.
+        """
+    )
+
+with col2:
+    st.success(
+        f"""
+        **Highest Median Salary Category**
+
+        {highest_salary['group']}
+
+        ₹{highest_salary['median_lpa']:.2f} LPA.
+        """
+    )
+
+with col3:
+    st.warning(
+        f"""
+        **Largest Skill Domain**
+
+        {largest_domain}
+
+        Based on the number of skills represented.
+        """
+    )
 
 # ============================================================
 # 7. DASHBOARD NAVIGATION
 # ============================================================
 
-overview_tab, demand_tab, salary_tab, domain_tab, advisor_tab = st.tabs(
+overview_tab, demand_tab, salary_tab, domain_tab, advisor_tab , explorer_tab = st.tabs(
     [
         "🏠 Overview",
         "📈 Skill Demand",
         "💰 Salary Intelligence",
         "🌐 Technology Landscape",
-        "🎯 Student Skill Advisor"
+        "🎯 Student Skill Advisor",
+        "🔎 Data Explorer"
     ]
 )
 
@@ -422,6 +476,13 @@ with demand_tab:
         )
 
     st.divider()
+
+    st.download_button(
+    label="⬇️ Download Skill Demand Report",
+    data=top_skills.to_csv(index=False).encode("utf-8"),
+    file_name="skillpulse_skill_demand.csv",
+    mime="text/csv"
+)
 
     col1, col2 = st.columns(2)
 
@@ -554,7 +615,12 @@ with salary_tab:
         "They should not be interpreted as guaranteed compensation."
     )
 
-
+st.download_button(
+    label="⬇️ Download Salary Analysis Report",
+    data=salary_df.to_csv(index=False).encode("utf-8"),
+    file_name="skillpulse_salary_analysis.csv",
+    mime="text/csv"
+)
 # ============================================================
 # 10. TECHNOLOGY LANDSCAPE
 # ============================================================
@@ -641,7 +707,12 @@ with domain_tab:
         "They do not represent unique job postings."
     )
 
-
+st.download_button(
+    label="⬇️ Download Domain Analysis Report",
+    data=domain_demand.to_csv(index=False).encode("utf-8"),
+    file_name="skillpulse_domain_analysis.csv",
+    mime="text/csv"
+)
 # ============================================================
 # 11. STUDENT SKILL ADVISOR
 # ============================================================
@@ -734,6 +805,14 @@ with advisor_tab:
                 hide_index=True
             )
 
+            st.download_button(
+    label="⬇️ Download My Skill Recommendations",
+    data=recommendations.to_csv(index=False).encode("utf-8"),
+    file_name="skillpulse_skill_recommendations.csv",
+    mime="text/csv"
+)
+
+
             fig = px.bar(
                 recommendations.sort_values("active_jobs"),
                 x="active_jobs",
@@ -759,7 +838,101 @@ with advisor_tab:
                 "Consider your interests, career goals and "
                 "existing proficiency before selecting skills to learn."
             )
+# st.download_button(
+#     label="⬇️ Download My Skill Recommendations",
+#     data=recommendations.to_csv(index=False).encode("utf-8"),
+#     file_name="skillpulse_skill_recommendations.csv",
+#     mime="text/csv"
+# )
 
+
+# ============================================================
+# DATA EXPLORER
+# ============================================================
+
+with explorer_tab:
+    st.header("Interactive Data Explorer")
+    st.markdown("Explore and filter the underlying technology skill dataset.")
+
+    domains = sorted(skills_df["technology_domain"].dropna().unique())
+
+    selected_domains = st.multiselect(
+        "Select technology domains",
+        options=domains,
+        default=domains
+    )
+
+    min_jobs = int(skills_df["active_jobs"].min())
+    max_jobs = int(skills_df["active_jobs"].max())
+
+    if min_jobs < max_jobs:
+        job_range = st.slider(
+            "Active job mentions range",
+            min_value=min_jobs,
+            max_value=max_jobs,
+            value=(min_jobs, max_jobs)
+        )
+    else:
+        job_range = (min_jobs, max_jobs)
+
+    explorer_df = skills_df[
+        skills_df["technology_domain"].isin(selected_domains)
+        & skills_df["active_jobs"].between(job_range[0], job_range[1])
+    ]
+
+    st.divider()
+    st.subheader("Filtered Dataset")
+    st.metric("Matching Skills", len(explorer_df))
+    st.dataframe(explorer_df, use_container_width=True, hide_index=True)
+
+    st.download_button(
+        label="⬇️ Download Filtered Dataset",
+        data=explorer_df.to_csv(index=False).encode("utf-8"),
+        file_name="skillpulse_filtered_dataset.csv",
+        mime="text/csv"
+    )
+# ============================================================
+# DATASET INFORMATION & METHODOLOGY
+# ============================================================
+
+with st.expander("📚 Dataset Information & Methodology"):
+
+    st.markdown("""
+    ### Data Sources
+
+    SkillPulse uses processed technology skill-demand
+    and salary datasets from Jobspiq.
+
+    Source: https://jobspiq.in/data
+
+    ### Analytical Methodology
+
+    - Skill demand analysis uses active job mention counts.
+    - Demand percentages represent the supplied dataset's
+      skill-level demand shares.
+    - Salary analysis uses category-level salary quartiles.
+    - Technology domains group related technical skills.
+    - Student recommendations use a transparent,
+      rule-based demand ranking approach.
+
+    ### Skill Priority Classification
+
+    The project uses the following thresholds:
+
+    | Priority | Demand Share |
+    |---|---|
+    | High | >= 20% |
+    | Medium | >= 5% and < 20% |
+    | Low | < 5% |
+
+    ### Important Limitations
+
+    - Skill mentions may overlap across job postings.
+    - Domain totals do not represent unique job postings.
+    - Salary statistics are descriptive, not salary guarantees.
+    - Recommendations do not measure individual proficiency.
+    - The recommendation engine is rule-based, not an ML model.
+    """)
 
 # ============================================================
 # 12. FOOTER
